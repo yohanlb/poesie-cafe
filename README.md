@@ -6,7 +6,7 @@ Website for Poésie Café — a coffee shop and artistic meeting place in Paris.
 
 ## Stack
 
-Next.js 16, React 19, TypeScript 6, Tailwind CSS 4, Airtable, shadcn/ui and Oxlint
+Next.js 16, React 19, TypeScript 7, Tailwind CSS 4, Airtable, shadcn/ui and Oxlint
 
 ## Setup
 
