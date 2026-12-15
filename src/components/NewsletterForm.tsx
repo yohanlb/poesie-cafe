@@ -168,7 +168,7 @@ export default function NewsletterForm({
               type="submit"
               disabled={isPending}
               className={cn(
-                "bg-white text-[#24388e] hover:bg-white/90 font-medium",
+                "bg-white text-background hover:bg-white/90 font-medium",
                 isCompact ? "h-10 w-full text-base" : "w-full sm:w-auto"
               )}
             >
