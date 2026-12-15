@@ -69,8 +69,7 @@ function DelayedNewsletterPopup() {
   }
 
   return (
-    <aside
-      role="region"
+    <section
       aria-label="Newsletter"
       className={cn(
         "fixed z-50 w-[min(100vw-2rem,24rem)] rounded-lg border border-white/20 bg-[#24388e] p-5 text-white shadow-xl",
@@ -90,6 +89,6 @@ function DelayedNewsletterPopup() {
       <div className="pr-6">
         <NewsletterForm variant="compact" onSuccess={handleSuccess} />
       </div>
-    </aside>
+    </section>
   );
 }

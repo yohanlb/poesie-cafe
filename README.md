@@ -6,12 +6,14 @@ Website for Poésie Café — a coffee shop and artistic meeting place in Paris.
 
 ## Stack
 
-Next.js 15, React 19, TypeScript, Tailwind CSS, Airtable, shadcn/ui
+Next.js 16, React 19, TypeScript 6, Tailwind CSS 4, Airtable, shadcn/ui and Oxlint
 
 ## Setup
 
+Use Node.js 22 and npm to match CI.
+
 ```bash
-npm install
+npm ci
 cp .env.local.example .env.local
 # Add your Airtable credentials to .env.local
 ```
@@ -21,6 +23,21 @@ cp .env.local.example .env.local
 ```bash
 npm run dev
 ```
+
+## Code quality
+
+Pull requests run the following checks after `npm ci`. You can run them locally
+without an `.env.local` file or service credentials.
+
+```bash
+npm run lint -- --deny-warnings
+npm run typecheck
+```
+
+- `npm run lint` runs Oxlint using [the project configuration](.oxlintrc.json).
+  Unused suppression comments are errors. CI also fails on warnings.
+- `npm run lint:fix` applies automatic fixes. Review the diff before committing.
+- `npm run typecheck` generates Next.js route types and runs TypeScript without emitting JavaScript.
 
 ## Analytics
 

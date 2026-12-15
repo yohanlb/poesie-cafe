@@ -6,6 +6,12 @@
 - Test newsletter signups with a mock or a Brevo test list to avoid adding contacts to the live list.
 - Preserve PostHog's production-domain restrictions and privacy masking.
 
+## Verification
+
+- Use Node.js 22 and `npm ci` for a clean install.
+- Match the pull request checks with `npm run lint -- --deny-warnings` and `npm run typecheck`. Neither requires service credentials.
+- Review changes from `npm run lint:fix` and remove obsolete suppression comments.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
