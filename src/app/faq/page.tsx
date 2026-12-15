@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function FAQ(): React.JSX.Element {
   return (
-    <main className="min-h-svh justify-between flex flex-col bg-[var(--background-blue)] text-white">
+    <main className="min-h-svh justify-between flex flex-col bg-background text-white">
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-8">
         <BackLink href="/agenda" />
 

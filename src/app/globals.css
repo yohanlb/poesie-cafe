@@ -37,7 +37,6 @@
 }
 
 :root {
-  --background-blue: #24388e;
   --radius: 0.625rem;
   --background: #24388e;
   --foreground: oklch(0.985 0 0);
@@ -57,11 +56,11 @@
 }
 
 html {
-  background-color: #24388e;
+  background-color: var(--background);
 }
 
 body {
-  background-color: var(--background-blue);
+  background-color: var(--background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;

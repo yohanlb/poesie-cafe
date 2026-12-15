@@ -72,7 +72,7 @@ function DelayedNewsletterPopup() {
     <section
       aria-label="Newsletter"
       className={cn(
-        "fixed z-50 w-[min(100vw-2rem,24rem)] rounded-lg border border-white/20 bg-[#24388e] p-5 text-white shadow-xl",
+        "fixed z-50 w-[min(100vw-2rem,24rem)] rounded-lg border border-white/20 bg-background p-5 text-white shadow-xl",
         "bottom-4 right-4 max-sm:left-4 max-sm:right-4 max-sm:w-auto",
         "motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-4 motion-safe:duration-300"
       )}
