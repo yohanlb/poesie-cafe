@@ -39,8 +39,6 @@ npm run typecheck
 - `npm run lint:fix` applies automatic fixes. Review the diff before committing.
 - `npm run typecheck` generates Next.js route types and runs TypeScript without emitting JavaScript.
 
-For inline diagnostics in VS Code, install the [Oxc extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode).
-
 ## Analytics
 
 Umami and PostHog run alongside each other. PostHog is initialized in
