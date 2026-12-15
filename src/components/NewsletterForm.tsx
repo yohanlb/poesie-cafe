@@ -68,16 +68,15 @@ export default function NewsletterForm({
 
   if (state.ok && state.message) {
     return (
-      <div
+      <output
         className={cn(
-          "rounded-md border border-emerald-400/40 bg-emerald-950/30 px-4 py-3 text-base text-emerald-100",
+          "block rounded-md border border-emerald-400/40 bg-emerald-950/30 px-4 py-3 text-base text-emerald-100",
           variant === "card" && "bg-emerald-950/20",
           className
         )}
-        role="status"
       >
         {state.message}
-      </div>
+      </output>
     );
   }
 
