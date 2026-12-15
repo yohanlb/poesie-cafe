@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["oxc", "typescript", "react", "nextjs", "jsx-a11y", "import"],
+  "options": { "reportUnusedDisableDirectives": "error" },
   "categories": { "correctness": "error" },
   "ignorePatterns": [".next/**", "out/**", "build/**", "next-env.d.ts"],
   "rules": {
