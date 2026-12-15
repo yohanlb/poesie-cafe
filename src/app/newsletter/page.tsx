@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@lib/metadata";
 import BackLink from "@components/BackLink";
 import Footer from "@components/Footer";
 import NewsletterForm from "@components/NewsletterForm";
 
-export const metadata: Metadata = {
-  title: "Newsletter",
-  description:
-    "Inscrivez-vous à la newsletter Poésie Coffee pour suivre nos actualités, expositions et ateliers créatifs.",
-  keywords: ["Poésie Coffee", "newsletter", "inscription", "actualités"],
-};
+export const metadata = pageMetadata("/newsletter");
 
 export default function NewsletterPage() {
   return (

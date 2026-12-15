@@ -1,3 +1,4 @@
+import { pageMetadata } from "@lib/metadata";
 import Footer from "@components/Footer";
 import EventCard from "@components/EventCard";
 import BackLink from "@components/BackLink";
@@ -10,6 +11,8 @@ import { Card, CardContent } from "@components/ui/card";
 import { getEventsFromAirtable } from "@lib/airtable-service";
 import { montserrat } from "@lib/fonts";
 import Link from "next/link";
+
+export const metadata = pageMetadata("/agenda");
 
 export default async function Agenda(): Promise<React.JSX.Element> {
   const events = await getEventsFromAirtable();

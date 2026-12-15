@@ -1,10 +1,33 @@
+import { pageMetadata, SITE_TITLE, SITE_URL, SOCIAL_IMAGE } from "@lib/metadata";
 import Footer from "@components/Footer";
 import Link from "next/link";
 import "./homepage.css";
 
+export const metadata = pageMetadata("/");
+
+const cafe = {
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  name: SITE_TITLE,
+  url: SITE_URL,
+  image: SOCIAL_IMAGE,
+  sameAs: ["https://instagram.com/poesiecoffee"],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "10 passage Thiéré",
+    postalCode: "75011",
+    addressLocality: "Paris",
+    addressCountry: "FR",
+  },
+};
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-background text-white flex flex-col max-w-screen-2xl mx-auto">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(cafe).replace(/</gu, "\\u003c") }}
+      />
       <div className="flex-1 flex flex-col spacing-section">
         {/* Header: Title and Address */}
         <header className="flex justify-between items-start spacing-hero mt-2">

@@ -5,6 +5,7 @@
 - Airtable is the source of truth for the agenda.
 - Test newsletter signups with a mock or a Brevo test list to avoid adding contacts to the live list.
 - Preserve PostHog's production-domain restrictions and privacy masking.
+- Preserve the approved design. Get the designer’s approval before making visual changes.
 
 ## Verification
 

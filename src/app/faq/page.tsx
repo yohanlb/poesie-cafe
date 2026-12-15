@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@lib/metadata";
 import BackLink from "@components/BackLink";
 import Footer from "@components/Footer";
 import FAQAccordionItem from "@components/FAQAccordionItem";
@@ -6,19 +6,7 @@ import { Accordion } from "@components/ui/accordion";
 import { montserrat } from "@lib/fonts";
 import { CONTACT_FORM_URL } from "../constants/contact";
 
-export const metadata: Metadata = {
-  title: "Poésie - FAQ",
-  description:
-    "Questions fréquentes sur les ateliers à Poésie Coffee - Horaires, tarifs, réservations et informations pratiques",
-  keywords: [
-    "Poésie Coffee",
-    "FAQ",
-    "ateliers",
-    "questions fréquentes",
-    "réservations",
-    "horaires",
-  ],
-};
+export const metadata = pageMetadata("/faq");
 
 export default function FAQ(): React.JSX.Element {
   return (
