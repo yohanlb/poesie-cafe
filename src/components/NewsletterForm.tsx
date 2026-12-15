@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useSyncExternalStore } from "react";
 import {
   subscribeNewsletter,
   type SubscribeNewsletterState,
@@ -43,6 +43,8 @@ function FormSkeleton({ isCompact }: { isCompact: boolean }) {
   );
 }
 
+const subscribeToHydration = () => () => {};
+
 export default function NewsletterForm({
   variant = "inline",
   showHeading = true,
@@ -51,16 +53,12 @@ export default function NewsletterForm({
 }: NewsletterFormProps) {
   const isCompact = variant === "compact";
   const emailInputId = isCompact ? "newsletter-email-popup" : "newsletter-email";
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribeToHydration, () => true, () => false);
 
   const [state, formAction, isPending] = useActionState(
     subscribeNewsletter,
     initialState
   );
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (state.ok && state.message) {

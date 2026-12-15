@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { SEO_KEYWORDS } from "./constants/seo-keywords";
 import "./globals.css";
@@ -9,6 +9,12 @@ const SITE_TITLE = "Poésie Coffee";
 const SITE_DESCRIPTION = "Poésie est un Coffee Shop et un Lieu de Rencontres Artistiques au 10 Passage Thiéré, Paris 11ème. Découvrez nos expositions, ateliers créatifs et upcycling dans un cadre convivial.";
 const SHORT_DESCRIPTION =
   "Poésie est un Coffee Shop et un Lieu de Rencontres Artistiques, Expositions, Ateliers Créatifs & Upcycling";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://poesiecoffee.com'),
@@ -21,11 +27,6 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_TITLE }],
   creator: SITE_TITLE,
   publisher: SITE_TITLE,
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 5,
-  },
   icons: {
     icon: [
       { url: "/Favicon_16x16.png", sizes: "16x16", type: "image/png" },
