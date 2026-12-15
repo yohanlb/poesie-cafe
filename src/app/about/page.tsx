@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import BackLink from "@components/BackLink";
 import Footer from "@components/Footer";
-import { Instagram } from "lucide-react";
+import Instagram from "@components/Instagram";
 import { CONTACT_FORM_URL } from "../constants/contact";
 
 export const metadata: Metadata = {

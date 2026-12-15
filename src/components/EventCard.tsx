@@ -1,4 +1,5 @@
-import { Clock, Instagram, Users } from "lucide-react";
+import Instagram from "@components/Instagram";
+import { Clock, Users } from "lucide-react";
 import { formatTime, formatDuration, getEndTime } from "../lib/event-utils";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";

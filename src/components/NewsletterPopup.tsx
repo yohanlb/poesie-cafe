@@ -27,10 +27,12 @@ function setStorageItem(key: string, value: string): void {
 }
 
 export default function NewsletterPopup() {
-  const pathname = usePathname();
+  return usePathname() === EXCLUDED_PATH ? null : <DelayedNewsletterPopup />;
+}
+
+function DelayedNewsletterPopup() {
   const [visible, setVisible] = useState(false);
   const successTimerRef = useRef<number | null>(null);
-  const isExcludedPage = pathname === EXCLUDED_PATH;
 
   useEffect(() => {
     return () => {
@@ -41,11 +43,6 @@ export default function NewsletterPopup() {
   }, []);
 
   useEffect(() => {
-    if (isExcludedPage) {
-      setVisible(false);
-      return;
-    }
-
     if (getStorageItem(STORAGE_KEY) === "true") {
       return;
     }
@@ -55,7 +52,7 @@ export default function NewsletterPopup() {
     }, POPUP_DELAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [isExcludedPage]);
+  }, []);
 
   const dismiss = useCallback(() => {
     setStorageItem(STORAGE_KEY, "true");
@@ -67,7 +64,7 @@ export default function NewsletterPopup() {
     successTimerRef.current = window.setTimeout(() => setVisible(false), 2000);
   }, []);
 
-  if (!visible || isExcludedPage) {
+  if (!visible) {
     return null;
   }
 
