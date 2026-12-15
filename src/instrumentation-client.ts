@@ -15,6 +15,7 @@ if (process.env.NODE_ENV === "production" && isLiveSite && projectToken) {
     capture_pageview: "history_change",
     capture_pageleave: "if_capture_pageview",
     person_profiles: "identified_only",
+    disable_surveys: true,
     disable_session_recording: false,
     session_recording: {
       maskAllInputs: true,
