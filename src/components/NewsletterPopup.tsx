@@ -32,6 +32,8 @@ export default function NewsletterPopup() {
 
 function DelayedNewsletterPopup() {
   const [visible, setVisible] = useState(false);
+  const popupRef = useRef<HTMLElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
   const successTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -54,15 +56,56 @@ function DelayedNewsletterPopup() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const dismiss = useCallback(() => {
-    setStorageItem(STORAGE_KEY, "true");
+  const close = useCallback(() => {
+    if (popupRef.current?.contains(document.activeElement)) {
+      previousFocus.current?.focus({ preventScroll: true });
+    }
     setVisible(false);
   }, []);
 
+  const dismiss = useCallback(() => {
+    setStorageItem(STORAGE_KEY, "true");
+    close();
+  }, [close]);
+
+  useEffect(() => {
+    const popup = popupRef.current;
+    if (!visible || !popup) return;
+
+    function protectFocus() {
+      const target = document.activeElement;
+      if (!(target instanceof HTMLElement) || target === document.body ||
+          !popup || popup.contains(target)) return;
+
+      previousFocus.current = target;
+      if (!target.matches(":focus-visible")) return;
+
+      const a = target.getBoundingClientRect();
+      const b = popup.getBoundingClientRect();
+      if (a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom) {
+        // Keep keyboard navigation unobstructed without saving a dismissal.
+        setVisible(false);
+      }
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" && !event.defaultPrevented) dismiss();
+    }
+
+    const frame = requestAnimationFrame(protectFocus);
+    document.addEventListener("focusin", protectFocus);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("focusin", protectFocus);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [visible, dismiss]);
+
   const handleSuccess = useCallback(() => {
     setStorageItem(STORAGE_KEY, "true");
-    successTimerRef.current = window.setTimeout(() => setVisible(false), 2000);
-  }, []);
+    successTimerRef.current = window.setTimeout(close, 2000);
+  }, [close]);
 
   if (!visible) {
     return null;
@@ -70,6 +113,7 @@ function DelayedNewsletterPopup() {
 
   return (
     <section
+      ref={popupRef}
       aria-label="Newsletter"
       className={cn(
         "fixed z-50 w-[min(100vw-2rem,24rem)] rounded-lg border border-white/20 bg-background p-5 text-white shadow-xl",

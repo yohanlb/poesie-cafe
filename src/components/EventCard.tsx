@@ -1,6 +1,6 @@
 import Instagram from "@components/Instagram";
 import { Clock, Users } from "lucide-react";
-import { formatTime, formatDuration, getEndTime } from "../lib/event-utils";
+import { formatDate, formatTime, formatDuration, getEndTime } from "../lib/event-utils";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -48,12 +48,14 @@ export default function EventCard({ event }: { event: Event }) {
           <div className="flex items-center gap-3">
             {event.emoji && <span className="text-3xl">{event.emoji}</span>}
             <CardTitle className="text-gray-900 text-3xl font-normal">
-              {event.name}
-              {isFullyBooked && (
-                <span className="text-red-600 font-medium text-xl ml-2">
-                  (complet)
-                </span>
-              )}
+              <h3>
+                {event.name}
+                {isFullyBooked && (
+                  <span className="text-red-600 font-medium text-xl ml-2">
+                    (complet)
+                  </span>
+                )}
+              </h3>
             </CardTitle>
           </div>
         </div>
@@ -98,6 +100,7 @@ export default function EventCard({ event }: { event: Event }) {
                   {reservation.text}
                   <a
                     href={event.reservationLink}
+                    aria-label={`Ici – Réserver l’atelier « ${event.name} » du ${formatDate(event.date)} à ${formatTime(event.date)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(
@@ -139,7 +142,7 @@ export default function EventCard({ event }: { event: Event }) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Suivre ${event.instructor} sur Instagram`}
+                aria-label={`${event.instagram} – Suivre ${event.instructor.trim()} sur Instagram`}
                 data-umami-event="Click on Instructor Instagram"
               >
                 <Badge
