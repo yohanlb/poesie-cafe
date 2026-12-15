@@ -2,9 +2,16 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["oxc", "typescript", "react", "nextjs", "jsx-a11y", "import"],
   "options": { "reportUnusedDisableDirectives": "error" },
-  "categories": { "correctness": "error" },
+  "categories": { "correctness": "error", "perf": "warn", "suspicious": "warn" },
   "ignorePatterns": [".next/**", "out/**", "build/**", "next-env.d.ts"],
   "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+    "import/no-named-as-default": "off",
+    "eqeqeq": "error",
+    "require-unicode-regexp": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/jsx-no-target-blank": "error",
     "react/rules-of-hooks": "error",
     "react/jsx-no-comment-textnodes": "error",
     "jsx-a11y/alt-text": ["error", { "img": ["Image"] }],
@@ -14,5 +21,16 @@
     "typescript/no-unsafe-function-type": "error",
     "no-var": "error",
     "prefer-const": "error"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["**/*"],
+      "plugins": ["unicorn"],
+      "rules": {
+        "unicorn/prefer-array-find": "warn",
+        "unicorn/prefer-array-flat-map": "warn",
+        "unicorn/prefer-set-has": "warn"
+      }
+    }
+  ]
 }

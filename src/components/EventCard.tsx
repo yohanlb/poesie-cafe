@@ -14,11 +14,22 @@ import {
 import { Badge } from "@components/ui/badge";
 import { Event } from "../types/event";
 
-export default function EventCard({ event }: { event: Event }) {
-  const cleanInstagramHandle = (handle: string) => {
-    return handle.replace("@", "");
-  };
+const cleanInstagramHandle = (handle: string) => {
+  return handle.replace("@", "");
+};
 
+const isInstagramLink = (url: string) => {
+  return url.includes("instagram.com") || url.includes("instagram.fr");
+};
+
+const getReservationText = (reservationLink: string) => {
+  if (isInstagramLink(reservationLink)) {
+    return { text: "Réservation par message: ", linkText: "Ici" };
+  }
+  return { text: "Réservation: ", linkText: "Ici" };
+};
+
+export default function EventCard({ event }: { event: Event }) {
   const formatedPrice = (): string => {
     if (event.price === 0) {
       return "Gratuit";
@@ -29,17 +40,6 @@ export default function EventCard({ event }: { event: Event }) {
 
   const isEventFullyBooked = () => {
     return event.availability === "Complet";
-  };
-
-  const isInstagramLink = (url: string) => {
-    return url.includes("instagram.com") || url.includes("instagram.fr");
-  };
-
-  const getReservationText = (reservationLink: string) => {
-    if (isInstagramLink(reservationLink)) {
-      return { text: "Réservation par message: ", linkText: "Ici" };
-    }
-    return { text: "Réservation: ", linkText: "Ici" };
   };
 
   return (
@@ -96,11 +96,7 @@ export default function EventCard({ event }: { event: Event }) {
             )}
             {event.reservationLink && (
               <>
-                {event.description && (
-                  <>
-                    <br />
-                  </>
-                )}
+                {event.description && <br />}
                 <span
                   className={
                     isEventFullyBooked() ? "line-through text-gray-500" : ""
