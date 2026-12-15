@@ -1,22 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@lib/metadata";
 import BackLink from "@components/BackLink";
 import Footer from "@components/Footer";
 import Instagram from "@components/Instagram";
 import { CONTACT_FORM_URL } from "../constants/contact";
 
-export const metadata: Metadata = {
-  title: "À propos",
-  description:
-    "Crédits et informations sur Poésie Coffee - Design par Axelle Brisard, développé par Yohan Le Breton",
-  keywords: [
-    "Poésie Coffee",
-    "crédits",
-    "design",
-    "développement",
-    "Yohan Le Breton",
-    "Axelle Brisard",
-  ],
-};
+export const metadata = pageMetadata("/about");
 
 export default function About() {
   return (
