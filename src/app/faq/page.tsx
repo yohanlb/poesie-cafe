@@ -27,7 +27,7 @@ export default function FAQ(): React.JSX.Element {
           </div>
 
           <div className="w-full max-w-2xl">
-            <Accordion type="single" collapsible className="w-full space-y-2">
+            <Accordion>
               <FAQAccordionItem value="horaires" title="Horaires possibles">
                 <ul className="space-y-3 list-disc list-inside">
                   <li>

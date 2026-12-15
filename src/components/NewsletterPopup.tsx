@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { XIcon } from "lucide-react";
 import NewsletterForm from "@components/NewsletterForm";
-import { cn } from "@components/lib/utils";
+import { cn } from "cn";
 
 const STORAGE_KEY = "poesie-newsletter-dismissed";
 const POPUP_DELAY_MS = 4000;

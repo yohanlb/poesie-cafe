@@ -5,7 +5,7 @@ import {
   subscribeNewsletter,
   type SubscribeNewsletterState,
 } from "../app/actions/newsletter";
-import { cn } from "@components/lib/utils";
+import { cn } from "cn";
 import { Button } from "@components/ui/button";
 import { Input } from "@components/ui/input";
 
@@ -136,10 +136,6 @@ export default function NewsletterForm({
                 required
                 disabled={isPending}
                 aria-invalid={Boolean(state.message && !state.ok)}
-                className={cn(
-                  "border-white/30 bg-white/10 text-white placeholder:text-white/40 focus-visible:border-white/60 focus-visible:ring-white/20",
-                  isCompact && "h-10 text-base md:text-base"
-                )}
               />
             </div>
 
@@ -164,14 +160,7 @@ export default function NewsletterForm({
               aria-hidden="true"
             />
 
-            <Button
-              type="submit"
-              disabled={isPending}
-              className={cn(
-                "bg-white text-background hover:bg-white/90 font-medium",
-                isCompact ? "h-10 w-full text-base" : "w-full sm:w-auto"
-              )}
-            >
+            <Button type="submit" disabled={isPending}>
               {isPending ? "Inscription…" : "S'inscrire"}
             </Button>
           </form>

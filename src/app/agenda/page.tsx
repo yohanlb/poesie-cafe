@@ -64,11 +64,9 @@ export default async function Agenda(): Promise<React.JSX.Element> {
                   ))}
                 </div>
               ) : (
-                <Card className="bg-white border-gray-200">
-                  <CardContent className="p-8 text-center">
-                    <p className="text-lg text-gray-600">
-                      Aucun événement programmé pour le moment.
-                    </p>
+                <Card>
+                  <CardContent>
+                    Aucun événement programmé pour le moment.
                   </CardContent>
                 </Card>
               )}
