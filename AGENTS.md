@@ -5,12 +5,7 @@
 - Airtable is the source of truth for the agenda.
 - Test newsletter signups with a mock or a Brevo test list to avoid adding contacts to the live list.
 - Preserve PostHog's production-domain restrictions and privacy masking.
-
-## Designer-approved appearance
-
-- Preserve the approved design on mobile and desktop, including layout, typography, colors, spacing, visible copy, animations and focus styles.
-- SEO and accessibility work may change metadata, semantics and accessible names while preserving the visible experience. Document any fix that would change the design and wait for designer approval before implementing it.
-- For PRs that affect rendering, compare the affected states against `main` on mobile and desktop. Aim for zero pixel differences and investigate any changes before merging.
+- Preserve the approved design. Get the designer’s approval before making visual changes.
 
 ## Verification
 
