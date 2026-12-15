@@ -63,6 +63,6 @@ export const groupEventsByDate = (events: Event[]): Record<string, Event[]> => {
   return grouped;
 };
 
-export const sortDatesChronologically = (dates: string[]): string[] => {
-  return dates.sort((a, b) => a.localeCompare(b));
+export const sortDatesChronologically = (dates: readonly string[]): string[] => {
+  return dates.toSorted((a, b) => a.localeCompare(b));
 };

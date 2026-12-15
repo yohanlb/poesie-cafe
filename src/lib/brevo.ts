@@ -10,7 +10,7 @@ function getBrevoConfig(): { apiKey: string; listId: number } | null {
 
   if (
     !apiKey ||
-    process.env.BREVO_LIST_ID == null ||
+    process.env.BREVO_LIST_ID === undefined ||
     Number.isNaN(listId) ||
     listId < 1
   ) {

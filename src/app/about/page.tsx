@@ -87,7 +87,7 @@ export default function About() {
                   <a
                     href="https://yohanlebreton.com"
                     target="_blank"
-                    rel="dofollow"
+                    rel="noopener noreferrer"
                     className="text-white/80 hover:text-white/100 transition-colors underline underline-offset-2  decoration-1"
                     data-umami-event="Click on Yohan Le Breton Portfolio"
                   >

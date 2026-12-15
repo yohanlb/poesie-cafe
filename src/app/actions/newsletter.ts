@@ -2,7 +2,7 @@
 
 import { createNewsletterContact } from "@lib/brevo";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
 
 export type SubscribeNewsletterState = {
   ok: boolean;
