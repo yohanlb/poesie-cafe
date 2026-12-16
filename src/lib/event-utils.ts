@@ -3,6 +3,7 @@ import { Event } from "../types/event";
 export const formatDate = (date: Date): string => {
   try {
     const formattedDate = date.toLocaleDateString("fr-FR", {
+      timeZone: "UTC",
       weekday: "long",
       day: "numeric",
       month: "long",

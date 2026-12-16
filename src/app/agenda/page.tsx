@@ -31,7 +31,7 @@ export default async function Agenda(): Promise<React.JSX.Element> {
             </h1>
           </div>
 
-          <h3
+          <p
             className={`text-center mb-8 ${montserrat.className} text-base md:text-lg text-foreground/70`}
           >
             Vous souhaitez animer un atelier ? Consultez notre{" "}
@@ -41,7 +41,7 @@ export default async function Agenda(): Promise<React.JSX.Element> {
             >
               FAQ
             </Link>
-          </h3>
+          </p>
 
           <div className={`w-full space-y-12 ${montserrat.className}`}>
             <section>
@@ -49,11 +49,11 @@ export default async function Agenda(): Promise<React.JSX.Element> {
                 <div className="space-y-8">
                   {sortedDates.map((dateKey) => (
                     <div key={dateKey} className="space-y-4">
-                      <div className="text-left mb-2">
+                      <h2 className="text-left mb-2">
                         <span className="text-xl font-medium text-foreground">
                           {formatDate(new Date(dateKey))}
                         </span>
-                      </div>
+                      </h2>
 
                       <div className="space-y-6">
                         {eventsByDate[dateKey].map((event) => (

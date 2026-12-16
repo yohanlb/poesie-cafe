@@ -53,6 +53,7 @@ export default function NewsletterForm({
 }: NewsletterFormProps) {
   const isCompact = variant === "compact";
   const emailInputId = isCompact ? "newsletter-email-popup" : "newsletter-email";
+  const errorId = `${emailInputId}-error`;
   const mounted = useSyncExternalStore(subscribeToHydration, () => true, () => false);
 
   const [state, formAction, isPending] = useActionState(
@@ -135,6 +136,7 @@ export default function NewsletterForm({
                 placeholder="Votre adresse email"
                 required
                 disabled={isPending}
+                aria-describedby={state.message && !state.ok ? errorId : undefined}
                 aria-invalid={Boolean(state.message && !state.ok)}
                 className={cn(
                   "border-white/30 bg-white/10 text-white placeholder:text-white/40 focus-visible:border-white/60 focus-visible:ring-white/20",
@@ -149,6 +151,7 @@ export default function NewsletterForm({
                   "rounded-md border border-red-400/40 bg-red-950/30 px-3 py-2 text-red-100",
                   isCompact ? "text-base" : "text-sm"
                 )}
+                id={errorId}
                 role="alert"
               >
                 {state.message}
