@@ -1,6 +1,11 @@
 import Instagram from "@components/Instagram";
 import { Clock, Users } from "lucide-react";
-import { formatTime, formatDuration, getEndTime } from "../lib/event-utils";
+import {
+  formatDate,
+  formatTime,
+  formatDuration,
+  getEndTime,
+} from "../lib/event-utils";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -12,6 +17,7 @@ import {
   CardTitle,
 } from "@components/ui/card";
 import { Badge } from "@components/ui/badge";
+import { cn } from "cn";
 import { Event } from "../types/event";
 
 const cleanInstagramHandle = (handle: string) => {
@@ -80,18 +86,29 @@ export default function EventCard({ event }: { event: Event }) {
             </div>
           )}
           {reservation && (
-            <span className={isFullyBooked ? "line-through" : undefined}>
-              {reservation.text}
-              <a
-                href={event.reservationLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline"
-                data-umami-event="Click on Event Reservation"
+            <>
+              {event.description && <br />}
+              <span
+                className={cn(isFullyBooked && "line-through text-gray-500")}
               >
-                {reservation.linkText}
-              </a>
-            </span>
+                {reservation.text}
+                <a
+                  href={event.reservationLink}
+                  aria-label={`Ici – Réserver l’atelier « ${event.name} » du ${formatDate(event.date)} à ${formatTime(event.date)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "underline",
+                    isFullyBooked
+                      ? "line-through text-gray-500"
+                      : "text-blue-600 hover:text-blue-800",
+                  )}
+                  data-umami-event="Click on Event Reservation"
+                >
+                  {reservation.linkText}
+                </a>
+              </span>
+            </>
           )}
         </CardContent>
       )}
@@ -116,7 +133,7 @@ export default function EventCard({ event }: { event: Event }) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Suivre ${event.instructor} sur Instagram`}
+                aria-label={`${event.instagram} – Suivre ${event.instructor.trim()} sur Instagram`}
                 data-umami-event="Click on Instructor Instagram"
               >
                 <Badge
