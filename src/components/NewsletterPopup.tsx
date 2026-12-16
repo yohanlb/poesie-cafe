@@ -35,6 +35,7 @@ function DelayedNewsletterPopup() {
   const popupRef = useRef<HTMLElement>(null);
   const popupHadFocus = useRef(false);
   const previousFocus = useRef<HTMLElement | null>(null);
+  const restoreFocusOnClose = useRef(false);
   const successTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -59,13 +60,12 @@ function DelayedNewsletterPopup() {
 
   const close = useCallback(() => {
     const active = document.activeElement;
-    // The success message replaces the focused form before the timer fires.
-    if (
-      popupRef.current?.contains(active) ||
-      (active === document.body && popupHadFocus.current)
-    ) {
+    const focusStillInPopup =
+      active instanceof HTMLElement && popupRef.current?.contains(active);
+    if (focusStillInPopup || restoreFocusOnClose.current) {
       previousFocus.current?.focus({ preventScroll: true });
     }
+    restoreFocusOnClose.current = false;
     setVisible(false);
   }, []);
 
@@ -119,6 +119,7 @@ function DelayedNewsletterPopup() {
 
   const handleSuccess = useCallback(() => {
     setStorageItem(STORAGE_KEY, "true");
+    restoreFocusOnClose.current = true;
     successTimerRef.current = window.setTimeout(close, 2000);
   }, [close]);
 
