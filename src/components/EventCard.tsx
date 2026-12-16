@@ -36,11 +36,14 @@ export default function EventCard({ event }: { event: Event }) {
     : null;
 
   return (
-    <Card>
+    <Card
+      data-booked={isFullyBooked}
+      className="event-card transition-colors hover:bg-gray-50"
+    >
       <CardHeader>
         <div className="flex items-center gap-3">
           {event.emoji && <span>{event.emoji}</span>}
-          <CardTitle>
+          <CardTitle className="text-xl">
             {event.name}
             {isFullyBooked && <span className="ml-2">(complet)</span>}
           </CardTitle>
@@ -56,7 +59,10 @@ export default function EventCard({ event }: { event: Event }) {
               </span>
             </div>
             {event.price !== undefined && (
-              <Badge variant="outline">
+              <Badge
+                variant="outline"
+                className="border-blue-200 bg-blue-100 text-blue-800 hover:bg-blue-200"
+              >
                 {event.price === 0 ? "Gratuit" : `${event.price}€`}
               </Badge>
             )}
@@ -67,7 +73,7 @@ export default function EventCard({ event }: { event: Event }) {
       {(event.description || event.reservationLink) && (
         <CardContent>
           {event.description && (
-            <div className="prose prose-invert max-w-none">
+            <div className="prose max-w-none">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {event.description}
               </ReactMarkdown>
@@ -92,9 +98,13 @@ export default function EventCard({ event }: { event: Event }) {
 
       {event.instructor && (
         <CardFooter>
-          <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="flex w-full flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
-              <Badge variant="secondary" aria-hidden="true">
+              <Badge
+                variant="secondary"
+                className="bg-gray-100 text-gray-600"
+                aria-hidden="true"
+              >
                 <Users />
               </Badge>
               <span>{event.instructor}</span>
@@ -109,7 +119,10 @@ export default function EventCard({ event }: { event: Event }) {
                 aria-label={`Suivre ${event.instructor} sur Instagram`}
                 data-umami-event="Click on Instructor Instagram"
               >
-                <Badge variant="secondary">
+                <Badge
+                  variant="secondary"
+                  className="bg-purple-100 text-purple-800 hover:bg-purple-200"
+                >
                   <Instagram aria-hidden="true" />
                   {event.instagram}
                 </Badge>
